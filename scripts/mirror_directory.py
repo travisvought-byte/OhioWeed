@@ -52,7 +52,7 @@ SITE = 'https://ohioweed.org'
 # never overwritten by a refresh, and they belong in the sitemap alongside the
 # mirrored ones.
 OWN_PAGES = {'index.html', 'directory.html', 'dispensaries.html', 'events.html', 'rules.html', 'medical.html',
-             'mjbizcon.html', 'veteran-grow.html', 'find.html', 'join.html', 'news.html'}
+             'mjbizcon.html', 'veteran-grow.html', 'find.html', 'join.html', 'news.html', 'summit.html'}
 
 
 def ohio_org_ids(src: Path) -> set:
