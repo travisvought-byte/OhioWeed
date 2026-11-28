@@ -40,7 +40,7 @@ FOOT = ('<div class="reefer-foot">'
 # Owner direction, November 28, 2026: advertise High Ground on every page where it fits, until the event ends.
 SUMMIT_ENDS = datetime.date(2027, 1, 18)
 SUMMIT = ('<div class="summit-bar" role="region" aria-label="Upcoming event"><div class="sb-in">'
-          '<span><strong>High Ground: Ohio Cannabis Summit</strong> · Jan 16–17, 2027, Columbus · '
+          '<span><strong>High Ground: Ohio Cannabis Summit</strong> · A Cannabis Community Event · Jan 16–17, 2027, Columbus · '
           'Free cannabis education for veterans, people with disabilities, moms and patients. Kids welcome with a parent.</span>'
           '<a href="summit.html">RSVP free</a></div></div>')
 # The family of free guides, in the family's shared order: (key, name, address, who it is for).
