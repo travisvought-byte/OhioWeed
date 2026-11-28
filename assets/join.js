@@ -33,8 +33,17 @@
 
   var frame = document.createElement('iframe');
   frame.src = url;
-  frame.title = 'Sign up for event email';
+  frame.title = 'Monthly email sign-up form: enter your email address and press Submit';
   frame.loading = 'lazy';
   frame.className = 'signup-frame';
   box.appendChild(frame);
+
+  var p = document.createElement('p');
+  var a = document.createElement('a');
+  a.href = url;
+  a.textContent = 'Open the sign-up form on its own page';
+  p.appendChild(document.createTextNode('Form not showing? '));
+  p.appendChild(a);
+  p.appendChild(document.createTextNode('.'));
+  box.appendChild(p);
 })();
