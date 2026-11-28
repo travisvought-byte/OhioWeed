@@ -19,6 +19,7 @@ Runs after scripts/a11y.py in the mirror and again at the end of the refresh wor
 links start at the site root (/assets/...) instead of beside the page.
 Usage: python3 scripts/reefer_family.py [site-folder]
 """
+import datetime
 import re
 import sys
 from pathlib import Path
@@ -36,6 +37,12 @@ FOOT = ('<div class="reefer-foot">'
         'site or group. Travis will help you set it up for free: '
         '<a href="mailto:VeteranHomeGuardians@gmail.com">email VeteranHomeGuardians@gmail.com</a> or '
         '<a href="https://github.com/travisvought-byte/ohioweed">get the code on GitHub</a>.</p></div>')
+# Owner direction, November 28, 2026: advertise High Ground on every page where it fits, until the event ends.
+SUMMIT_ENDS = datetime.date(2027, 1, 18)
+SUMMIT = ('<div class="summit-bar" role="region" aria-label="Upcoming event"><div class="sb-in">'
+          '<span><strong>High Ground: Ohio Cannabis Summit</strong> · Jan 16–17, 2027, Columbus · '
+          'Free cannabis education for veterans, people with disabilities, moms and patients. Kids welcome with a parent.</span>'
+          '<a href="summit.html">RSVP free</a></div></div>')
 # The family of free guides, in the family's shared order: (key, name, address, who it is for).
 # Abuse of Office covers Ohio, the state this guide serves.
 GUIDES = [
@@ -89,7 +96,7 @@ def made_for_you():
 
 
 OLD = re.compile(r'<link rel="stylesheet" href="/?assets/easy-read\.css">|<div class="reefer-bar"[^>]*>.*?</div></div>'
-                 r'|<div class="reefer-foot">.*?</p></div>|<!--related-->.*?<!--/related-->', re.S)
+                 r'|<div class="summit-bar"[^>]*>.*?</div></div>|<div class="reefer-foot">.*?</p></div>|<!--related-->.*?<!--/related-->', re.S)
 
 
 def finish(page, root=''):
@@ -103,6 +110,8 @@ def finish(page, root=''):
     page = page.replace('</head>', css_link + '</head>', 1)
     skip = re.search(r'<a class="a11y-skip"[^>]*>[^<]*</a>', page)
     at = skip.end() if skip else re.search(r'<body\b[^>]*>', page).end()
+    if datetime.date.today() < SUMMIT_ENDS and 'id="summit-page"' not in page:
+        bar += SUMMIT.replace('href="summit.html"', 'href="/summit.html"') if root else SUMMIT
     page = page[:at] + bar + page[at:]
     end = page.rfind('</footer>')
     if end >= 0:
