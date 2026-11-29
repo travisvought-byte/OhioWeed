@@ -9,6 +9,7 @@ A source-linked, Ohio-first guide to cannabis organizations, state location reco
 - dispensaries.html — location snapshot with city and text search
 - events.html — upcoming Ohio events
 - rules.html — plain-language summaries linked to official sources
+- ocr.html — feature on Ohio Cannabis Report, Gerald Moore Jr.'s Ohio cannabis news show (owner request, November 29, 2026); /OCR forwards here
 
 ## The family of free guides
 
