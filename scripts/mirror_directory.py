@@ -210,13 +210,28 @@ CARDS = {'advocacy': (SITE + '/assets/ohio-what-changed.jpg', 1536, 1024)}
 # Each mirrored page now carries its own description from the directory build
 # (ohio-cannabis-directory data/landing-pages.json, November 23, 2026), so nothing is overridden here.
 # An entry added below would replace that page's description and share-card text.
-DESCRIPTIONS = {}
+# Search titles and descriptions for mirrored pages that Google already shows high for a search but that get few
+# clicks, worded for that search and true to what the page holds. locations (November 28, 2026): Search Console showed
+# it near position 10 for "ohio dispensary map" (139 impressions, 0 clicks, Nov 13-26).
+TITLES = {
+    'locations': 'Ohio dispensary map: find a dispensary near you',
+}
+DESCRIPTIONS = {
+    'locations': ('Ohio dispensary map: search dispensary addresses by city or county, see each one on the map '
+                  'and confirm its license status with the state.'),
+}
 
 
 def brand_page(text: str, name: str) -> str:
     """Give a mirrored page OhioWeed's icon, tab title, canonical URL, share card, header, hero and footer."""
     text = re.sub(r'(<title>[^<]*?)\s*\|\s*Ohio Cannabis Directory(</title>)', r'\1 | OhioWeed\2', text)
     text = re.sub(r'(<meta property="og:title" content="[^"]*?)\s*\|\s*Ohio Cannabis Directory(")', r'\1 | OhioWeed\2', text)
+
+    new_title = TITLES.get(name)
+    if new_title:
+        t = html_escape(new_title, quote=True)
+        text = re.sub(r'<title>[^<]*</title>', f'<title>{t} | OhioWeed</title>', text, count=1)
+        text = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{t} | OhioWeed">', text)
 
     desc = DESCRIPTIONS.get(name)
     if desc:
