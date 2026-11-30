@@ -8,7 +8,7 @@ Each page gets:
 - a slim bar at the very top (after the skip link): "OhioWeed is The Reefer's Ohio guide";
 - a footer note naming The Reefer and saying the site is free and open source, with an offer to help;
 - the family's footer line, "More free guides: ...", naming every free guide in the family (owner direction,
-  November 28, 2026: guides link to each other by how visitors identify). OhioWeed is not one of the eight, so
+  November 28, 2026: guides link to each other by how visitors identify). OhioWeed is not one of the nine, so
   the line names all of them. A line that came with a mirrored page from the directory is replaced, so each
   page carries one;
 - on pages that hold the <!--made-for-you--><!--/made-for-you--> markers (index.html and find.html), the
@@ -50,6 +50,7 @@ GUIDES = [
     ('mob', 'Mobility Talk', 'https://mobilitytalk.org/', 'disability and mobility help'),
     ('ymt', 'Yoga Mom Talk', 'https://www.yogamomtalk.com/', 'moms, parents and families'),
     ('nina', "Nina's Map", 'https://ninas-map.com/', 'Native and Indigenous people'),
+    ('afro', 'Afromaps', 'https://afromaps.org/', 'organizing, land, funding and help for Black communities'),
     ('aoo', 'Abuse of Office', 'https://abuseofoffice.org/', 'rights with police, jails and courts in Ohio'),
     ('reefer', 'The Reefer', 'https://the-reefer.com/', 'cannabis laws and help in every state'),
     ('earth', 'Earth Rules', 'https://earthrules.org/', 'everyday adult know-how'),
@@ -68,6 +69,8 @@ MADE_FOR_YOU = [
      'Free disability help in every state: benefits, equipment repair, rides, in-home help and your rights.'),
     ('nina', '🗺️', 'Native American, Alaska Native or Indigenous', 'native american indigenous tribal tribe alaska native first nations',
      'A free map for First Peoples: Nations, Indian health clinics, community centers and help.'),
+    ('afro', '🤝', 'Black, or building Black community', 'black african american community organizing land funding gathering',
+     'A free guide for Black communities, Ohio first: organizing, owning land, funding the work and gathering, plus legal, health, housing, business and school help.'),
     ('aoo', '⚖️', 'Arrested, jailed or dealing with a court in Ohio', 'arrested arrest jail police court rights officials',
      'Your rights when arrested or jailed in Ohio, and how to hold officials to account.'),
     ('ymt', '👪', 'A mom, parent or caregiver of kids', 'mom moms mother parent parents kids children family pregnant',
