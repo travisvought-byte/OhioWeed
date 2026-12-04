@@ -81,8 +81,9 @@ def load(today):
     for ev in events:
         items.append({'kind': 'event', 'title': ev['name'].replace(' — ', ': '), 'd': parse(ev['start']),
                       'e': parse(ev['end']) if ev.get('end') and ev['end'] != ev['start'] else None,
-                      'what_it_means': 'Registration, tickets and any changes are on the organizer’s page.',
-                      'who': 'Event organizer', 'source_url': ev['url'], 'source_name': 'Organizer page',
+                      'what_it_means': ('Registration, tickets and any changes are on the organizer’s page.'
+                                        if ev.get('url') else ev.get('details') or 'Details from the organizer.'),
+                      'who': 'Event organizer', 'source_url': ev.get('url', ''), 'source_name': 'Organizer page',
                       'checked': raw.get('events_checked', raw['updated'])})
     upcoming = sorted((i for i in items if i['kind'] != 'news' and (i['e'] or i['d']) >= today), key=lambda i: i['d'])
     news = sorted((i for i in items if i['kind'] == 'news' and i['d'] >= today - timedelta(days=NEWS_DAYS)),
@@ -105,9 +106,10 @@ def card(i, today, level='h3'):
             f'<{level}>{escape(i["title"])}</{level}>'
             f'<p class="kd-date"><time datetime="{i["d"].isoformat()}">{span}</time>{who}</p>'
             f'<p>{escape(i["what_it_means"])}</p>'
-            f'<p class="kd-src"><a href="{escape(i["source_url"])}" target="_blank" rel="noopener">'
-            f'{escape(i["source_name"])} ↗</a> <span>Checked {long_date(parse(i["checked"]))}</span></p>'
-            f'</div></li>')
+            + (f'<p class="kd-src"><a href="{escape(i["source_url"])}" target="_blank" rel="noopener">'
+               f'{escape(i["source_name"])} ↗</a> <span>Checked {long_date(parse(i["checked"]))}</span></p>'
+               if i['source_url'] else f'<p class="kd-src"><span>Checked {long_date(parse(i["checked"]))}</span></p>')
+            + '</div></li>')
 
 
 CSS = """<style>/* key-dates */
@@ -165,8 +167,10 @@ def page(raw, upcoming, news, today):
                      f'<p class="kd-meta"><span class="kd-kind">{icon(nxt["kind"])}Next up: {label}</span>'
                      f'<span class="kd-when">{when_text(nxt["d"], nxt["e"], today)}</span></p>'
                      f'<h2>{escape(nxt["title"])}</h2><p class="kd-date"><time datetime="{nxt["d"].isoformat()}">{long_date(nxt["d"])}</time></p>'
-                     f'<p>{escape(nxt["what_it_means"])}</p><p class="kd-src"><a href="{escape(nxt["source_url"])}" target="_blank" rel="noopener">'
-                     f'{escape(nxt["source_name"])} ↗</a></p></div></div>')
+                     f'<p>{escape(nxt["what_it_means"])}</p>'
+                     + (f'<p class="kd-src"><a href="{escape(nxt["source_url"])}" target="_blank" rel="noopener">'
+                        f'{escape(nxt["source_name"])} ↗</a></p>' if nxt['source_url'] else '')
+                     + '</div></div>')
         # the year ahead at a glance: one tile per month that has dates
         horizon = date(today.year + 1, today.month, 1)
         months = sorted({(i['d'].year, i['d'].month) for i in upcoming if i['d'] < horizon})
