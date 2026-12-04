@@ -41,7 +41,7 @@ FOOT = ('<div class="reefer-foot">'
 SUMMIT_ENDS = datetime.date(2027, 1, 18)
 SUMMIT = ('<div class="summit-bar" role="region" aria-label="Upcoming event"><div class="sb-in">'
           '<span><strong>High Ground: Ohio Cannabis Summit</strong> · A Cannabis Community Event · Jan 16–17, 2027, Columbus · '
-          'Cannabis education for veterans, people with disabilities, moms and patients. Free with a veteran ID or patient card.</span>'
+          'Cannabis education for veterans, people with disabilities, moms and patients. $10 a day, free with a veteran ID or patient card.</span>'
           '<a href="summit.html">RSVP</a></div></div>')
 # The family of free guides, in the family's shared order: (key, name, address, who it is for).
 # Abuse of Office covers Ohio, the state this guide serves.
