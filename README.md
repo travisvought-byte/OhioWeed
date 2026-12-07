@@ -9,6 +9,7 @@ A source-linked, Ohio-first guide to cannabis organizations, state location reco
 - dispensaries.html — location snapshot with city and text search
 - events.html — upcoming Ohio events
 - rules.html — plain-language summaries linked to official sources
+- tax-money.html — where Ohio's adult-use cannabis tax goes to local governments, with what each one is doing with it (owner request, December 7, 2026). Built by `scripts/build_tax_money.py` from `data/cannabis-tax/`; rebuild the CSVs from each new Ohio Department of Taxation workbook, then run the script
 - ocr.html — feature on Ohio Cannabis Report, Gerald Moore Jr.'s Ohio cannabis news show (owner request, November 29, 2026); /OCR forwards here
 
 ## The family of free guides
