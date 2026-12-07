@@ -53,7 +53,7 @@ SITE = 'https://ohioweed.org'
 # mirrored ones.
 OWN_PAGES = {'index.html', 'directory.html', 'dispensaries.html', 'events.html', 'rules.html', 'medical.html',
              'mjbizcon.html', 'veteran-grow.html', 'find.html', 'join.html', 'news.html', 'summit.html',
-             'ocr.html', 'ocr-book.html', 'homegrown.html'}
+             'ocr.html', 'ocr-book.html', 'homegrown.html', 'tax-money.html'}
 
 
 def ohio_org_ids(src: Path) -> set:

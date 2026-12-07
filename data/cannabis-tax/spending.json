@@ -1,0 +1,276 @@
+{
+ "checked_on": "2026-12-07",
+ "note": "What each local government has said or done with its host community cannabis money, from council and trustee records where found and local news otherwise. Each entry names its source and date. Groups: fund, use, proposed, general, none.",
+ "entries": [
+  {
+   "name": "Columbus City",
+   "group": "fund",
+   "text": "Council keeps the money in a Cannabis Host Community Special Reserve Fund, and spending it takes a council vote. In January 2026 council reaffirmed human services, education and workforce as its uses.",
+   "source": "WOSU",
+   "date": "2026-01-27",
+   "url": "https://www.wosu.org/politics-government/2026-01-27/columbus-got-4-2-million-in-adult-use-cannabis-tax-revenue-what-will-it-be-used-for"
+  },
+  {
+   "name": "Newark City",
+   "group": "use",
+   "text": "Resolution 26-24 moves the first quarter of 2026 ($135,625.19) from the general fund to the city's rainy-day fund. The finance committee sent it to council 5-0.",
+   "source": "Newark finance committee minutes",
+   "date": "2026-04-06",
+   "url": "https://www.newarkohio.gov/download-material/56/meeting-minutes/25168/2026-04-06_minutes_finance-comm.pdf"
+  },
+  {
+   "name": "Piqua City",
+   "group": "use",
+   "text": "Park upgrades, according to the city manager.",
+   "source": "Dayton Daily News",
+   "date": "2026-01",
+   "url": "https://www.daytondailynews.com/local/local-governments-receive-revenue-from-ohio-marijuana-sales/article_32f1fb3e-b664-5113-a7bf-1616ddb9052e.html"
+  },
+  {
+   "name": "Painesville Township (Lake County)",
+   "group": "use",
+   "text": "Mostly the fire department, to avoid asking voters for a levy.",
+   "source": "WYSU",
+   "date": "2026-02-03",
+   "url": "https://wysu.org/2026-02-03/ohio-communities-finally-receive-their-pot-of-cannabis-tax-funds"
+  },
+  {
+   "name": "Lebanon City",
+   "group": "use",
+   "text": "A 2027 property tax holiday and a one-time contribution to CareFlight. Ordinance 2026-036 set up a Community Improvement Department in the general fund to track what the money pays for.",
+   "source": "Council meeting summary",
+   "date": "2026-04-28",
+   "url": "https://cpo.soar.com/articles/7966363/Ohio/Lebanon-council-creates-Community-Improvement-Department-to-track-cannabis-host-revenue",
+   "also": [
+    {
+     "source": "Dayton Daily News",
+     "date": "2026-01",
+     "url": "https://www.daytondailynews.com/local/local-governments-receive-revenue-from-ohio-marijuana-sales/article_32f1fb3e-b664-5113-a7bf-1616ddb9052e.html"
+    }
+   ]
+  },
+  {
+   "name": "Cincinnati City",
+   "group": "proposed",
+   "text": "A council member proposed a Harm to Hope Cannabis Reinvestment Fund of about $2.5 million for expungement, lead abatement, and youth jobs and workforce in Avondale, Bond Hill and Roselawn. No vote found yet.",
+   "source": "WCPO",
+   "date": "2026-02-12",
+   "url": "https://www.wcpo.com/news/local-news/hamilton-county/cincinnati/proposal-looks-to-use-marijuana-tax-revenue-to-repair-communities-harmed-by-past-criminalization"
+  },
+  {
+   "name": "Cleveland City",
+   "group": "proposed",
+   "text": "It goes to the general fund now. A council member's ordinance, introduced April 7, 2026, would send half to ward neighborhood funds. No vote found yet.",
+   "source": "Signal Cleveland",
+   "date": "2026-04",
+   "url": "https://signalcleveland.org/cleveland-marijuana-tax-revenue-richard-starr-neighborhood-projects/"
+  },
+  {
+   "name": "Wintersville Village",
+   "group": "proposed",
+   "text": "The mayor proposed a permanent fund that spends only its interest. Adoption not found yet.",
+   "source": "Herald-Star",
+   "date": "2026-02-07",
+   "url": "https://www.heraldstaronline.com/news/local-news/2026/02/mayor-proposes-fund-from-marijuana-taxes/"
+  },
+  {
+   "name": "Lakewood City",
+   "group": "proposed",
+   "text": "Ordinance 15-2026 would create a Host Community Cannabis Fund with guidance on how to spend it. It was on council's April 6, 2026 agenda; final vote not found yet.",
+   "source": "Lakewood council agenda",
+   "date": "2026-04-06",
+   "url": "https://onelakewood.granicusideas.com/meetings/391-regular-council-meeting/agenda_items/69ce9ab0442538450c001893-2-s-ordinance-15-2026-an-ordinance-to-take-eff"
+  },
+  {
+   "name": "Warren City",
+   "group": "proposed",
+   "text": "It goes to the general fund on its own ledger line. An ordinance to create a Host Community Cannabis Fund was proposed; outcome not found yet.",
+   "source": "Tribune Chronicle",
+   "date": "2026-01-17",
+   "url": "https://www.tribtoday.com/news/local-news/2026/01/pot-tax-funds-finally-reach-communities/",
+   "also": [
+    {
+     "source": "WFMJ",
+     "date": "2026",
+     "url": "https://www.wfmj.com/story/53380384/warren-council-eyes-fund-for-cannabis-sale-revenue"
+    }
+   ]
+  },
+  {
+   "name": "Monroe City",
+   "group": "proposed",
+   "text": "Being considered for the 2027 to 2031 capital improvement plan.",
+   "source": "Dayton Daily News",
+   "date": "2026-01",
+   "url": "https://www.daytondailynews.com/local/local-governments-receive-revenue-from-ohio-marijuana-sales/article_32f1fb3e-b664-5113-a7bf-1616ddb9052e.html"
+  },
+  {
+   "name": "Beavercreek City",
+   "group": "proposed",
+   "text": "Held in the general fund until council decides.",
+   "source": "Dayton Daily News",
+   "date": "2026-01",
+   "url": "https://www.daytondailynews.com/local/local-governments-receive-revenue-from-ohio-marijuana-sales/article_32f1fb3e-b664-5113-a7bf-1616ddb9052e.html"
+  },
+  {
+   "name": "Seven Mile Village",
+   "group": "proposed",
+   "text": "Undecided between a dump truck and repaving.",
+   "source": "WYSU",
+   "date": "2026-02-03",
+   "url": "https://wysu.org/2026-02-03/ohio-communities-finally-receive-their-pot-of-cannabis-tax-funds"
+  },
+  {
+   "name": "Girard City",
+   "group": "proposed",
+   "text": "A separate fund was discussed but not settled; the mayor suggested council pick one project a year.",
+   "source": "Tribune Chronicle",
+   "date": "2026-01-17",
+   "url": "https://www.tribtoday.com/news/local-news/2026/01/pot-tax-funds-finally-reach-communities/"
+  },
+  {
+   "name": "Cleveland Heights City",
+   "group": "proposed",
+   "text": "The city said it had not decided on uses.",
+   "source": "News 5 Cleveland",
+   "date": "2026-01-23",
+   "url": "https://www.news5cleveland.com/news/politics/ohio-politics/why-columbus-is-getting-way-more-marijuana-tax-revenue-than-cleveland"
+  },
+  {
+   "name": "Dayton City",
+   "group": "general",
+   "text": "General fund.",
+   "source": "Dayton Daily News",
+   "date": "2026-01",
+   "url": "https://www.daytondailynews.com/local/local-governments-receive-revenue-from-ohio-marijuana-sales/article_32f1fb3e-b664-5113-a7bf-1616ddb9052e.html"
+  },
+  {
+   "name": "Canton City",
+   "group": "general",
+   "text": "General operating fund, covering corporate income tax refunds.",
+   "source": "Canton Repository",
+   "date": "2026",
+   "url": "https://www.aol.com/articles/canton-sees-revenue-dip-corporate-110544152.html"
+  },
+  {
+   "name": "Akron City",
+   "group": "general",
+   "text": "General fund, which mainly pays for police and firefighters.",
+   "source": "News 5 Cleveland",
+   "date": "2026-01-23",
+   "url": "https://www.news5cleveland.com/news/politics/ohio-politics/why-columbus-is-getting-way-more-marijuana-tax-revenue-than-cleveland"
+  },
+  {
+   "name": "Springfield City",
+   "group": "general",
+   "text": "General fund, for public safety, economic development and infrastructure.",
+   "source": "Dayton Daily News",
+   "date": "2026-01",
+   "url": "https://www.daytondailynews.com/local/local-governments-receive-revenue-from-ohio-marijuana-sales/article_32f1fb3e-b664-5113-a7bf-1616ddb9052e.html"
+  },
+  {
+   "name": "Riverside City",
+   "group": "general",
+   "text": "General fund.",
+   "source": "Dayton Daily News",
+   "date": "2026-01",
+   "url": "https://www.daytondailynews.com/local/local-governments-receive-revenue-from-ohio-marijuana-sales/article_32f1fb3e-b664-5113-a7bf-1616ddb9052e.html"
+  },
+  {
+   "name": "Middletown City",
+   "group": "general",
+   "text": "General fund.",
+   "source": "Dayton Daily News",
+   "date": "2026-01",
+   "url": "https://www.daytondailynews.com/local/local-governments-receive-revenue-from-ohio-marijuana-sales/article_32f1fb3e-b664-5113-a7bf-1616ddb9052e.html"
+  },
+  {
+   "name": "Youngstown City",
+   "group": "general",
+   "text": "General fund operating budget, the same way the city treats casino tax money.",
+   "source": "Tribune Chronicle",
+   "date": "2026-01-17",
+   "url": "https://www.tribtoday.com/news/local-news/2026/01/pot-tax-funds-finally-reach-communities/"
+  },
+  {
+   "name": "Struthers City",
+   "group": "general",
+   "text": "General fund; projects still to be discussed with council.",
+   "source": "Tribune Chronicle",
+   "date": "2026-01-17",
+   "url": "https://www.tribtoday.com/news/local-news/2026/01/pot-tax-funds-finally-reach-communities/"
+  },
+  {
+   "name": "Lorain City",
+   "group": "general",
+   "text": "General fund, on its own revenue line for cannabis distributions.",
+   "source": "Lorain council agenda",
+   "date": "2026-01-20",
+   "url": "https://public.destinyhosted.com/loraidocs/2026/CCREG/20260120_1442/11985_1-20-2026_Resolution_Cannabis_Revenue.pdf"
+  },
+  {
+   "name": "Bedford City",
+   "group": "general",
+   "text": "Ordinance 003-26 makes it unrestricted general fund money for general operations.",
+   "source": "Bedford ordinance",
+   "date": "2026",
+   "url": "https://files.amlegal.com/pdffiles/BedfordOH/003-26.pdf"
+  },
+  {
+   "name": "Niles City",
+   "group": "general",
+   "text": "General fund, to help pay for police, fire and quality-of-life projects.",
+   "source": "Tribune Chronicle",
+   "date": "2026-01-17",
+   "url": "https://www.tribtoday.com/news/local-news/2026/01/pot-tax-funds-finally-reach-communities/"
+  },
+  {
+   "name": "Mansfield City",
+   "group": "general",
+   "text": "Unrestricted, filling part of a drop in income tax in the 2026 budget.",
+   "source": "Richland Source",
+   "date": "2026-03-04",
+   "url": "https://www.richlandsource.com/2026/03/04/cannabis-revenue-in-mansfield-helps-replace-income-tax-dip-in-2026-budget/"
+  },
+  {
+   "name": "Hubbard City",
+   "group": "general",
+   "text": "General fund, for operating costs.",
+   "source": "Tribune Chronicle",
+   "date": "2026-01-17",
+   "url": "https://www.tribtoday.com/news/local-news/2026/01/pot-tax-funds-finally-reach-communities/"
+  },
+  {
+   "name": "Columbia Township (Hamilton County)",
+   "group": "none"
+  },
+  {
+   "name": "Union Township (Clermont County)",
+   "group": "none",
+   "text": "Its December 2025 cash report lists no separate cannabis fund.",
+   "source": "Union Township cash position report",
+   "date": "2025-12",
+   "url": "https://www.utclermont.gov/DocumentCenter/View/2423/Cash-Position-12-2025"
+  },
+  {
+   "name": "Milford City",
+   "group": "none"
+  },
+  {
+   "name": "Norwood City",
+   "group": "none"
+  },
+  {
+   "name": "Whitewater Township (Hamilton County)",
+   "group": "none"
+  },
+  {
+   "name": "Cuyahoga Falls City",
+   "group": "none"
+  },
+  {
+   "name": "Marietta City",
+   "group": "none"
+  }
+ ]
+}
