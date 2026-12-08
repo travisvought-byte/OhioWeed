@@ -16,7 +16,7 @@ main button,main .button,main a.btn,main input[type=submit]{border-radius:999px}
 main details>summary{cursor:pointer}
 
 /* Pages that keep their own title block (intake, relationships) get OhioWeed type for it */
-body>header:not(.ow-header) h1,main h1,main h2,main h3{font-family:var(--ow-sans);color:var(--ow-pine);letter-spacing:-.045em;line-height:1.05}
+body>header:not(.ow-header) h1,.ow-page-head h1,main h1,main h2,main h3{font-family:var(--ow-sans);color:var(--ow-pine);letter-spacing:-.045em;line-height:1.05}
 input,select,textarea,button{font-family:var(--ow-sans)}
 
 /* Header */
@@ -26,10 +26,10 @@ input,select,textarea,button{font-family:var(--ow-sans)}
 .ow-brand img{width:36px;height:36px;border-radius:10px;display:block}
 .ow-brand small{display:block;font-size:.57rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ow-muted);font-weight:700}
 .ow-links{display:flex;align-items:center;gap:20px}
-.ow-links a{font-size:.91rem;text-decoration:none;color:#34443d;font-weight:650}
+.ow-links a{overflow-wrap:normal;font-size:.91rem;text-decoration:none;color:#34443d;font-weight:650}
 .ow-links a:hover{color:var(--ow-pine-2)}
 .ow-menu{display:none;border:1px solid var(--ow-line);background:var(--ow-paper);padding:8px 14px;border-radius:999px;color:var(--ow-pine);font:inherit;font-weight:700}
-.ow-search{display:flex;align-items:center;border:1px solid #cbd3c9;background:#fff;border-radius:999px;padding:3px 4px 3px 14px;min-width:220px;margin:0}
+.ow-search{box-sizing:border-box;display:flex;align-items:center;border:1px solid #cbd3c9;background:#fff;border-radius:999px;padding:3px 4px 3px 14px;min-width:220px;margin:0}
 .ow-search input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:.88rem;padding:7px 0;color:var(--ow-ink)}
 .ow-search input:focus{outline:none}
 .ow-search:focus-within{outline:3px solid var(--ow-orange);outline-offset:2px}
@@ -56,6 +56,11 @@ input,select,textarea,button{font-family:var(--ow-sans)}
 .ow-footer p{color:#c4d3c8;font-size:.83rem;max-width:600px}
 .ow-footer-links{display:flex;justify-content:end;align-content:start;gap:11px 20px;flex-wrap:wrap}
 .ow-footer-links a{font-size:.83rem;color:#e3ecd9}
+/* A footer line that came with the page (the directory's links and credit) sits inside this footer,
+   on its dark green, rather than as a second footer on the cream page (scripts/mirror_directory.py). */
+.ow-footer .site-footer,.ow-footer .ow-page-foot{max-width:none;margin:28px 0 0;padding:18px 0 0;border:0;border-top:1px solid #ffffff2a;color:#eef3ea;font-size:.83rem}
+.ow-footer .site-footer nav{gap:4px 20px}
+.ow-footer .ow-page-foot .wrap{max-width:none;padding:0;margin:0}
 .ow-copy{border-top:1px solid #ffffff2a;margin-top:28px;padding-top:18px;color:#aabbb0;font-size:.74rem}
 .ow-copy a{color:#e3ecd9}
 

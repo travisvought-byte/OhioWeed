@@ -144,6 +144,16 @@ BACK_LINK = re.compile(r'\s*(?:<p(?: class="back")?>\s*<a href="index\.html">←
 LEAD = re.compile(r'\s*<p(?: class="(?:lead|sub|buyer-intro|stat-line)")?>(?:(?!</p>).)*</p>', re.S)
 
 
+def with_id(tag_html: str, fallback: str):
+    """An element's HTML and its id, adding `fallback` to the opening tag when it has none."""
+    opening = re.match(r'<[^>]*>', tag_html).group(0)
+    found = re.search(r'\bid="([^"]+)"', opening)
+    if found:
+        return tag_html, found.group(1)
+    name = re.match(r'<\w+', opening).group(0)
+    return name + f' id="{fallback}"' + tag_html[len(name):], fallback
+
+
 def hero(body: str) -> str:
     """Move the page's title, its eyebrow line and its opening sentence into an OhioWeed hero.
 
@@ -171,8 +181,11 @@ def hero(body: str) -> str:
     crumbs = '<p class="ow-crumbs"><a href="index.html">Home</a></p>'
     eyebrow_html = re.sub(r'^<p class="[^"]*"', '<p class="ow-eyebrow"', eyebrow) if eyebrow else ''
     lead_html = re.sub(r'^<p class="[^"]*"', '<p', lead) if lead else ''
-    section = (f'<section class="ow-hero"><div class="ow-hero-in">{crumbs}{eyebrow_html}'
-               f'{body[h1.start():h1.end()]}{lead_html}</div></section>')
+    # The hero sits above <main>, so it is a region named by the page title: every part of the
+    # page is then inside a landmark, and screen reader users can jump to it by name.
+    title, title_id = with_id(body[h1.start():h1.end()], 'page-title')
+    section = (f'<section class="ow-hero" aria-labelledby="{title_id}"><div class="ow-hero-in">{crumbs}{eyebrow_html}'
+               f'{title}{lead_html}</div></section>')
     body = body[:start] + body[end:]
     return body[:m.start()] + section + body[m.start():]
 
@@ -190,15 +203,74 @@ def recolor(text: str) -> str:
                   text, flags=re.S)
 
 
+PAGE_HEADER = re.compile(r'<header\b[^>]*>.*?</header>', re.S)
+PAGE_FOOTER = re.compile(r'<footer\b([^>]*)>(.*?)</footer>\s*', re.S)
+PAGE_SKIP = re.compile(r'<a class="skip" href="#[^"]+">[^<]*</a>')
+
+
+def one_banner_one_footer(text: str):
+    """Keep one page header (banner) and one page footer (contentinfo) on a mirrored page.
+
+    WCAG 1.3.1 and 2.4.1: screen reader users move by landmarks, and two banners or two footers make that
+    confusing. OhioWeed's header and footer are the page's banner and footer, so:
+    - a header the page keeps above <main> (intake and relationships keep their title block there, the
+      work page its name line) is wrapped in a section named by its title, so it is no longer a second banner;
+    - a footer the page has after <main> (the directory's own link line and credit) is taken out and returned,
+      to be shown inside OhioWeed's footer instead of as a second one;
+    - a skip link the page brings ("Skip to the steps") moves into the hero, so it stays inside a landmark.
+    Returns the page and the HTML of the footers that were taken out."""
+    main = re.search(r'<main\b', text)
+    if not main:
+        return text, ''
+    head, rest = text[:main.start()], text[main.start():]
+
+    def wrap(m):
+        block, label = m.group(0), ''
+        h1 = re.search(r'<h1\b[^>]*>.*?</h1>', block, re.S)
+        if h1:
+            title, title_id = with_id(h1.group(0), 'page-title')
+            block = block[:h1.start()] + title + block[h1.end():]
+            label = f'aria-labelledby="{title_id}"'
+        else:
+            link = re.search(r'<a\b[^>]*>(.*?)</a>', block, re.S)  # the page's name line, as on the work page
+            name = re.sub(r'<[^>]+>', '', link.group(1)).strip() if link else ''
+            label = f'aria-label="{html_escape(name or "Page header", quote=True)}"'
+        return f'<section class="ow-page-head" {label}>{block}</section>'
+    head = PAGE_HEADER.sub(wrap, head)
+
+    skip = PAGE_SKIP.search(head)
+    if skip and '<div class="ow-hero-in">' in text:
+        head = head[:skip.start()] + head[skip.end():]
+        if '<div class="ow-hero-in">' in head:
+            head = head.replace('<div class="ow-hero-in">', '<div class="ow-hero-in">' + skip.group(0), 1)
+        else:
+            rest = rest.replace('<div class="ow-hero-in">', '<div class="ow-hero-in">' + skip.group(0), 1)
+
+    end = rest.rfind('</main>')
+    moved = []
+
+    def take(m):
+        attrs = re.sub(r'\s+(?:role|aria-label|aria-labelledby)="[^"]*"', '', m.group(1))
+        if 'class="' not in attrs:
+            attrs += ' class="ow-page-foot"'
+        moved.append(f'<div{attrs}>{m.group(2)}</div>')
+        return ''
+    if end >= 0:
+        rest = rest[:end] + PAGE_FOOTER.sub(take, rest[end:])
+    return head + rest, ''.join(moved)
+
+
 def dress_page(text: str) -> str:
     """OhioWeed header, hero and footer for a mirrored page, in place of the directory's own top."""
     text = recolor(text)
     text = DIRECTORY_CHROME.sub('', text, count=1)
     text = BACK_LINK.sub('', text, count=1)
     text = hero(text)
+    text, page_footer = one_banner_one_footer(text)
     text = text.replace('</head>', OW_THEME + '</head>', 1)
     text = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + OW_HEADER, text, count=1)
-    return text.replace('</body>', OW_FOOTER + '</body>', 1)
+    footer = OW_FOOTER.replace('<div class="ow-copy">', page_footer + '<div class="ow-copy">', 1)
+    return text.replace('</body>', footer + '</body>', 1)
 
 
 HEAD_ICON = '<link rel="icon" href="favicon.svg"><link rel="apple-touch-icon" href="favicon.svg">'

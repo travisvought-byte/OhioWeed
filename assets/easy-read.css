@@ -12,9 +12,11 @@ small,.small,figcaption{font-size:.9rem!important}
 :root{--muted:#3d4a44!important;--ow-muted:#3d4a44!important}
 .section-head p,.path-card p,.ow-crumbs{color:#2f3b36!important}
 .brand small,.ow-brand small{font-size:.72rem!important;letter-spacing:.06em!important;color:#3d4a44!important}
+.site-footer .brand small,.ow-footer .ow-brand small{color:#c4d3c8!important}
 .site-footer p,.ow-footer p,.site-footer small,.ow-copy{color:#eef3ea!important;font-size:.95rem!important}
 .site-footer a,.ow-footer a{color:#fff!important}
-.hero p,.ow-hero p{color:#f2f6f1!important;font-size:1.15rem!important}
+/* Light text for the dark green page tops only; a mirrored page's own .hero (the work page) sits on cream. */
+.site-header~main .hero p,.ow-hero p{color:#f2f6f1!important;font-size:1.15rem!important}
 .eyebrow,.ow-eyebrow{font-size:.85rem!important;letter-spacing:.08em!important}
 
 /* Headings without squeezed letters. */
@@ -32,8 +34,11 @@ main p a,main li a,main td a{text-decoration:underline;text-decoration-thickness
 .button,button,input[type=submit],select{min-height:48px}
 .footer-links a,.ow-footer-links a{display:inline-flex;align-items:center;min-height:44px;font-size:1rem!important}
 
+/* Long email addresses wrap instead of pushing the page sideways on a phone (WCAG 1.4.10). */
+a[href^="mailto:"]{overflow-wrap:anywhere}p,li,dd{overflow-wrap:break-word}
+
 /* Strong keyboard focus ring. */
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #a04a00!important;outline-offset:3px!important}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #a04a00!important;outline-offset:3px!important}
 
 /* The Reefer: OhioWeed is The Reefer's Ohio guide. */
 .reefer-bar{background:#16221e;color:#fff;font:600 1rem/1.4 system-ui,-apple-system,'Segoe UI',sans-serif}
