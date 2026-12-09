@@ -37,12 +37,9 @@ FOOT = ('<div class="reefer-foot">'
         'site or group. Travis will help you set it up for free: '
         '<a href="mailto:VeteranHomeGuardians@gmail.com">email VeteranHomeGuardians@gmail.com</a> or '
         '<a href="https://github.com/travisvought-byte/ohioweed">get the code on GitHub</a>.</p></div>')
-# Owner direction, November 28, 2026: advertise High Ground on every page where it fits, until the event ends.
-SUMMIT_ENDS = datetime.date(2027, 1, 18)
-SUMMIT = ('<div class="summit-bar" role="region" aria-label="Upcoming event"><div class="sb-in">'
-          '<span><strong>High Ground: Ohio Cannabis Summit</strong> · A Cannabis Community Event · Jan 16–17, 2027, Columbus · '
-          'Cannabis education for veterans, people with disabilities, moms and patients. $10 a day, free with a veteran ID or patient card.</span>'
-          '<a href="summit.html">RSVP</a></div></div>')
+# High Ground: Ohio Cannabis Summit. Owner direction, December 9, 2026: it should not be the first thing on every page,
+# so the every-page bar is gone (OLD still strips it from older copies). The summit keeps its own page (summit.html)
+# and its section on the home page.
 # The family of free guides, in the family's shared order: (key, name, address, who it is for).
 # Abuse of Office covers Ohio, the state this guide serves.
 GUIDES = [
@@ -113,8 +110,6 @@ def finish(page, root=''):
     page = page.replace('</head>', css_link + '</head>', 1)
     skip = re.search(r'<a class="a11y-skip"[^>]*>[^<]*</a>', page)
     at = skip.end() if skip else re.search(r'<body\b[^>]*>', page).end()
-    if datetime.date.today() < SUMMIT_ENDS and 'id="summit-page"' not in page:
-        bar += SUMMIT.replace('href="summit.html"', 'href="/summit.html"') if root else SUMMIT
     page = page[:at] + bar + page[at:]
     end = page.rfind('</footer>')
     if end >= 0:
