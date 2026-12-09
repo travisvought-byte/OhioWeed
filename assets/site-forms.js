@@ -134,6 +134,10 @@
       if (f && !map[f]) map[f] = v;
     });
     out = out.map(function (p) { return [p[0], Array.isArray(p[1]) ? (p[1].join(', ') || 'None ticked') : p[1]]; });
+    try {
+      var ref = document.referrer && document.referrer.split('#')[0];
+      if (ref && ref !== location.href.split('#')[0]) out.push(['Came from', ref]);
+    } catch (e) { /* no referrer */ }
     if (!map.details) {
       var longest = '';
       Array.prototype.forEach.call(form.querySelectorAll('textarea'), function (x) { if (x.value.trim().length > longest.length) longest = x.value.trim(); });
@@ -144,6 +148,14 @@
 
   function wire(form) {
     var type = form.getAttribute('data-siteform');
+    /* Fields with data-from-query="key" start with ?key=... from the link that opened the page. */
+    try {
+      var qs = new URLSearchParams(location.search);
+      Array.prototype.forEach.call(form.querySelectorAll('[data-from-query]'), function (el) {
+        var v = qs.get(el.getAttribute('data-from-query'));
+        if (v && !el.value) el.value = v.slice(0, 300);
+      });
+    } catch (e) { /* old browser: fields start empty */ }
     var sel = form.querySelector('select[data-hash-select]');
     var target = form.querySelector('[data-hint-target]');
     var hint = function () {
