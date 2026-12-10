@@ -408,6 +408,21 @@ def write_directory_list(out: Path, ohio_ids: set):
     (out / 'data/ohio-directory.json').write_text(
         json.dumps(records, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(f'data/ohio-directory.json: {len(records)} records')
+    # The simple Ohio store list published at data/ohio-locations.json, kept in step with the
+    # map snapshot in public-locations.json (it was a one-time copy before December 10, 2026).
+    locs = json.loads((out / 'data/public-locations.json').read_text(encoding='utf-8'))
+    locs = locs['locations'] if isinstance(locs, dict) else locs
+    simple = []
+    for l in sorted((l for l in locs if l.get('state') == 'OH'), key=lambda l: (l.get('name') or '').lower()):
+        src = next((s for s in l.get('sources', []) if s.get('claim') == 'government-location-snapshot'), {})
+        simple.append({'name': l.get('name'), 'city': l.get('city'), 'county': l.get('county'), 'address': l.get('address'),
+                       'postalCode': l.get('postal_code'), 'phone': l.get('snapshot_phone') or '',
+                       'hours': l.get('snapshot_hours') or '', 'latitude': l.get('latitude'), 'longitude': l.get('longitude'),
+                       'license': (l.get('license') or {}).get('number'),
+                       'licenseType': (l.get('license') or {}).get('kind'),
+                       'sourceUrl': src.get('source_url', ''), 'snapshotDate': src.get('recorded_on', '')})
+    (out / 'data/ohio-locations.json').write_text(json.dumps(simple, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+    print(f'data/ohio-locations.json: {len(simple)} locations')
 
 
 def filter_csvs(work: Path, out: Path, ohio_ids: set):
