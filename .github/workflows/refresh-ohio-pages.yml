@@ -53,6 +53,12 @@ jobs:
         working-directory: OhioWeed
         run: python3 scripts/reefer_family.py
 
+      # Runs last, after every page above is rebuilt: WebPage and BreadcrumbList
+      # structured data on each page in sitemap.xml (WebSite and Organization on home).
+      - name: Keep structured data on every listed page
+        working-directory: OhioWeed
+        run: python3 scripts/seo.py
+
       - name: Commit the refresh
         id: commit
         working-directory: OhioWeed

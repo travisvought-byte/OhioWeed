@@ -122,6 +122,8 @@ def finish(page, root=''):
 def finish_site(out: Path) -> int:
     changed = 0
     for path in sorted(out.glob('*.html')):
+        if path.name.startswith('google'):  # Search Console's verification file stays byte-for-byte
+            continue
         text = path.read_text(encoding='utf-8')
         done = finish(text, '/' if path.name in ROOTED else '')
         if done != text:

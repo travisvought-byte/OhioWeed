@@ -22,6 +22,8 @@ COUNTER = ('<!--gc--><script>window.goatcounter={path:function(){return "/ohiowe
 def add_counter(out: Path) -> int:
     count = 0
     for page in sorted(out.glob('*.html')):
+        if page.name.startswith('google'):  # Search Console's verification file stays byte-for-byte
+            continue
         text = re.sub(r'<!--gc-->.*?<!--/gc-->', '', page.read_text(encoding='utf-8'), flags=re.S)
         if text.count('</head>') != 1:
             raise SystemExit(f'{page.name}: expected one </head>')

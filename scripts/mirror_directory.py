@@ -34,6 +34,7 @@ from ohio_filter import filter_directory  # noqa: E402
 from add_counter import add_counter  # noqa: E402
 from a11y import finish_site  # noqa: E402
 from reefer_family import finish_site as reefer_family  # noqa: E402
+from seo import finish_site as structured_data  # noqa: E402
 
 PAGES = ['advocacy', 'ancestry', 'assessment', 'buyer-guide', 'compare', 'expungement', 'intake',
          'knowledge', 'lawmakers', 'locations', 'november-campaign', 'relationships', 'resources',
@@ -469,6 +470,7 @@ def main():
     add_counter(args.out.resolve())
     finish_site(args.out.resolve())
     reefer_family(args.out.resolve())
+    structured_data(args.out.resolve())
     print(f'Mirrored {len(PAGES)} Ohio pages into {args.out}')
 
 

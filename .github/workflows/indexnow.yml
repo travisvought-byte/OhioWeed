@@ -1,0 +1,60 @@
+name: Tell search engines about changed pages
+
+# IndexNow sends Bing (and Yandex, Seznam, Naver) the address of each page that
+# changed, so they pick it up within days instead of whenever they next crawl.
+# No account is needed: the key file ec9bd41371a9ceebaa914191f01dc527.txt at the site root proves
+# the site is ours. Only pages listed in sitemap.xml are sent.
+#
+# GitHub's own Pages build publishes every push to main (including the
+# six-hourly refresh, whose pushes would not start a push workflow), so this
+# runs once that build has finished and the pages are live.
+
+on:
+  workflow_run:
+    workflows: [pages-build-deployment]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Send every page in the sitemap, not only the changed ones
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  indexnow:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: Send the changed pages
+        env:
+          ALL: ${{ inputs.all }}
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          if [ "$ALL" = "true" ]; then
+            python3 scripts/indexnow.py --host ohioweed.org --key ec9bd41371a9ceebaa914191f01dc527 --all --wait
+            exit
+          fi
+          # Compare with what the previous successful Pages build published.
+          base=""
+          if [ -n "$RUN_ID" ]; then
+            base=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?status=success&per_page=20" \
+              --jq "[.workflow_runs[] | select(.name == \"pages-build-deployment\" and .id != $RUN_ID)][0].head_sha // empty" || true)
+          fi
+          if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+            base="HEAD~1"
+          fi
+          mapfile -t files < <(git diff --name-only --diff-filter=AMR "$base" HEAD -- '*.html')
+          python3 scripts/indexnow.py --host ohioweed.org --key ec9bd41371a9ceebaa914191f01dc527 --wait --changed "${files[@]}"

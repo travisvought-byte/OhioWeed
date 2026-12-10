@@ -77,6 +77,8 @@ def finish(page):
 def finish_site(out: Path) -> int:
     changed = 0
     for page in sorted(out.glob('*.html')):
+        if page.name.startswith('google'):  # Search Console's verification file stays byte-for-byte
+            continue
         text = page.read_text(encoding='utf-8')
         done = finish(text)
         if done != text:
