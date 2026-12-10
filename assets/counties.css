@@ -1,0 +1,7 @@
+.cty-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.cty-jump a{border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--paper);color:var(--pine-2);font-weight:700}
+.cty-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;list-style:none;padding:0;margin:0 0 22px}.cty-stats li{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--pine-2);border-radius:14px;padding:14px 16px;font-weight:600}
+.cty-num{display:block;font-size:2rem;line-height:1.1;color:var(--pine-2)}
+.cty-list{padding-left:20px}.cty-list li{margin:0 0 10px}
+.cty-court{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 12px}.cty-court h3{margin:0 0 6px;font-size:1.1rem}.cty-court p{margin:6px 0}
+.cty-links li{margin:0 0 8px}.guide-table .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#cty-filter{display:block;margin:6px 0 14px;padding:10px 12px;font-size:1rem;width:min(100%,360px);border:1px solid var(--line);border-radius:10px}

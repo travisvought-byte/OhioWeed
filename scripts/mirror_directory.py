@@ -43,7 +43,7 @@ DATA_FILES = ['directory.json', 'knowledge.json', 'legislators.json', 'public-lo
               'public-organizations.json', 'public-strains.json', 'state-comparison.json']
 # Copied when the directory has them, so a refresh never fails while a new file is
 # still in review there. compare.html loads public-permissions.json for its state switcher.
-OPTIONAL_DATA_FILES = ['public-permissions.json']
+OPTIONAL_DATA_FILES = ['public-permissions.json', 'record-clearing-courts.json']
 ROOT_FILES = ['ohio-cannabis-directory.csv', 'b2b-relationships.csv', 'seed-suppliers.json']
 FILTERED_CSVS = {'ohio-cannabis-directory.csv', 'b2b-relationships.csv'}
 NOT_MIRRORED = {'state.html', 'pennsylvania-directory.html', 'pennsylvania-advocacy.html', 'directory.html', 'index.html'}
@@ -54,7 +54,7 @@ SITE = 'https://ohioweed.org'
 # mirrored ones.
 OWN_PAGES = {'index.html', 'directory.html', 'dispensaries.html', 'events.html', 'rules.html', 'medical.html',
              'mjbizcon.html', 'veteran-grow.html', 'find.html', 'join.html', 'news.html', 'summit.html',
-             'ocr.html', 'ocr-book.html', 'homegrown.html', 'tax-money.html'}
+             'ocr.html', 'ocr-book.html', 'homegrown.html', 'tax-money.html', 'counties.html'}
 
 
 def ohio_org_ids(src: Path) -> set:
@@ -449,7 +449,8 @@ def check_links(out: Path):
 
 
 def write_sitemap(out: Path):
-    pages = sorted(OWN_PAGES | {f'{p}.html' for p in PAGES})
+    # County pages are built after the mirror by build_county_pages.py; list the ones on disk.
+    pages = sorted(OWN_PAGES | {f'{p}.html' for p in PAGES} | {p.name for p in out.glob('county-*.html')})
     urls = [f"{SITE}/" if p == 'index.html' else f"{SITE}/{p}" for p in pages]
     body = ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls)
     (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + '</urlset>\n', encoding='utf-8')

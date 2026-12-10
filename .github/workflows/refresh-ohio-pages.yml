@@ -43,6 +43,11 @@ jobs:
 
       # Drops dates that have passed, so the news page and the home page's
       # "Coming up" panel always lead with what is next.
+      # A page for each of Ohio's 88 counties: stores, host community tax, court lookups.
+      - name: Rebuild the county pages
+        working-directory: OhioWeed
+        run: python3 scripts/build_county_pages.py
+
       - name: Rebuild the news and key dates page
         working-directory: OhioWeed
         run: python3 scripts/build_key_dates.py
