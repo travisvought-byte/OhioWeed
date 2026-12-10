@@ -32,7 +32,8 @@ def build_block(locations):
              '<section aria-labelledby="by-county" style="margin-top:34px">',
              '<h2 id="by-county" style="font-size:1.6rem;letter-spacing:-.04em;margin:0 0 6px">Ohio dispensary locations by county and city</h2>',
              '<p class="result-meta">The same records as the map, from the Ohio government map snapshot. '
-             'Confirm current license status, hours and medical or adult-use service with the Division of Cannabis Control before you go.</p>']
+             'Confirm current license status, hours and medical or adult-use service with the Division of Cannabis Control before you go. '
+             'Each county also has its own page with local tax money and court lookups: <a href="counties.html">Ohio counties</a>.</p>']
     for county in sorted(by_county):
         cities = by_county[county]
         count = sum(len(v) for v in cities.values())
