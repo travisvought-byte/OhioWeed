@@ -7,7 +7,7 @@ Required attribution: **“Ohio Cannabis Ecosystem Directory, compiled by Travis
 ## Snapshot and limits
 
 - Directory: 516 organizations labeled publishable in the source directory. Coverage text, source URLs and per-record review dates are retained. Entries may be national, Ohio-specific or describe an Ohio connection whose service scope is limited. No paid placement or ranking is used.
-- Dispensary locations: 230 Ohio location records from a government map snapshot retrieved October 10, 2026. The map's update date and completeness are unknown; its status labels do not establish current license status. Confirm directly with the Ohio Division of Cannabis Control.
+- Dispensary locations: 233 Ohio location records from a government map snapshot retrieved December 8, 2026 (Ohio DCC also counts 233 dual-use dispensaries as of December 4, 2026). The map's update date and completeness are unknown; its status labels do not establish current license status. Confirm directly with the Ohio Division of Cannabis Control.
 - Rules and resources: Ohio-only rules and source summaries from the source dataset. Each card links to the cited statutory source. The summaries were not independently re-reviewed for this project.
 - Events: upcoming Ohio events only, filtered from the source snapshot as of November 14, 2026. Confirm details with the organizer.
 
