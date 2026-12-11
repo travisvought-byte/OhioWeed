@@ -54,7 +54,7 @@ SITE = 'https://ohioweed.org'
 # mirrored ones.
 OWN_PAGES = {'index.html', 'directory.html', 'dispensaries.html', 'events.html', 'rules.html', 'medical.html',
              'mjbizcon.html', 'veteran-grow.html', 'find.html', 'join.html', 'news.html', 'summit.html',
-             'ocr.html', 'ocr-book.html', 'homegrown.html', 'tax-money.html', 'counties.html'}
+             'ocr.html', 'ocr-book.html', 'ocl.html', 'homegrown.html', 'tax-money.html', 'counties.html'}
 
 
 def ohio_org_ids(src: Path) -> set:
@@ -123,7 +123,7 @@ OW_FOOTER = (
     'events and state rules. It is not an endorsement, legal or medical advice, or a substitute for current official information.</p></div>'
     '<nav class="ow-footer-links" aria-label="Footer">'
     '<a href="find.html">Find what you need</a><a href="directory.html">Business directory</a>'
-    '<a href="dispensaries.html">Dispensary lookup</a><a href="news.html">News and key dates</a><a href="ocr.html">Ohio Cannabis Report</a><a href="events.html">Ohio events</a>'
+    '<a href="dispensaries.html">Dispensary lookup</a><a href="news.html">News and key dates</a><a href="ocr.html">Ohio Cannabis Report</a><a href="ocl.html">Ohio Cannabis Live</a><a href="events.html">Ohio events</a>'
     '<a href="rules.html">Rules and resources</a><a href="medical.html">Medical card</a>'
     '<a href="knowledge.html">Learn</a><a href="buyer-guide.html">Shop smart</a><a href="ancestry.html">Strains</a>'
     '<a href="seeds.html">Seeds &amp; growing</a><a href="expungement.html">Record clearing</a>'
