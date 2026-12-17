@@ -36,7 +36,7 @@ from a11y import finish_site  # noqa: E402
 from reefer_family import finish_site as reefer_family  # noqa: E402
 from seo import finish_site as structured_data  # noqa: E402
 
-PAGES = ['advocacy', 'ancestry', 'assessment', 'buyer-guide', 'compare', 'expungement', 'intake',
+PAGES = ['advocacy', 'ancestry', 'assessment', 'buyer-guide', 'compare', 'compliance', 'expungement', 'intake',
          'knowledge', 'lawmakers', 'locations', 'november-campaign', 'relationships', 'resources',
          'seeds', 'work-with-travis']
 DATA_FILES = ['directory.json', 'knowledge.json', 'legislators.json', 'public-locations.json',
@@ -128,7 +128,7 @@ OW_FOOTER = (
     '<a href="knowledge.html">Learn</a><a href="buyer-guide.html">Shop smart</a><a href="ancestry.html">Strains</a>'
     '<a href="seeds.html">Seeds &amp; growing</a><a href="expungement.html">Record clearing</a>'
     '<a href="advocacy.html">Advocacy</a><a href="lawmakers.html">Your lawmakers</a><a href="compare.html">Compare states</a>'
-    '<a href="relationships.html">Who works with whom</a><a href="assessment.html">Business self-check</a>'
+    '<a href="relationships.html">Who works with whom</a><a href="assessment.html">Business self-check</a><a href="compliance.html">Compliance policies</a>'
     '<a href="veteran-grow.html">Veteran growers</a><a href="join.html">Event email</a>'
     '<a href="https://github.com/travisvought-byte/OhioWeed/issues/new">Suggest a correction</a></nav></div>'
     '<div class="ow-copy">© 2026 OhioWeed.org · Independent guide · Data attribution: “Ohio Cannabis Ecosystem Directory, '
