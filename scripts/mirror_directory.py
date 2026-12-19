@@ -54,7 +54,7 @@ SITE = 'https://ohioweed.org'
 # never overwritten by a refresh, and they belong in the sitemap alongside the
 # mirrored ones.
 OWN_PAGES = {'index.html', 'directory.html', 'dispensaries.html', 'events.html', 'rules.html', 'medical.html',
-             'mjbizcon.html', 'veteran-grow.html', 'find.html', 'join.html', 'news.html', 'summit.html',
+             'veteran-grow.html', 'find.html', 'join.html', 'news.html', 'summit.html',
              'ocr.html', 'ocr-book.html', 'ocl.html', 'homegrown.html', 'tax-money.html', 'counties.html'}
 
 
