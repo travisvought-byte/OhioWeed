@@ -104,7 +104,7 @@ OW_HEADER = (
     '<span>OhioWeed<small>The Ohio cannabis guide</small></span></a>'
     '<button class="ow-menu" type="button" aria-expanded="false" aria-controls="ow-links">Menu</button>'
     '<nav id="ow-links" class="ow-links" aria-label="Main navigation">'
-    '<a href="dispensaries.html">Dispensaries</a><a href="news.html">News &amp; dates</a><a href="events.html">Events</a>'
+    '<a href="locations.html">Dispensaries</a><a href="news.html">News &amp; dates</a><a href="events.html">Events</a>'
     '<a href="find.html?for=grow">Grow</a><a href="find.html?for=law">Law &amp; rights</a>'
     '<a href="find.html?for=business">Business</a><a href="medical.html">Medical card</a>'
     '<a href="https://the-reefer.com/">All states</a></nav>'
