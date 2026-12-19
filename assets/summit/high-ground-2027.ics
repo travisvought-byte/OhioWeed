@@ -1,0 +1,32 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//OhioWeed//High Ground//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:high-ground-2027-sat@ohioweed.org
+DTSTAMP:20261219T120000Z
+DTSTART:20270116T160000Z
+DTEND:20270116T220000Z
+SUMMARY:High Ground: Ohio Cannabis Summit
+LOCATION:Crowne Plaza Columbus North-Worthington\, 6500 Doubletree Ave\, Co
+ lumbus\, OH 43229
+DESCRIPTION:Two days of cannabis education presented by Veteran Home Guardi
+ ans\, 11 AM to 5 PM both days. RSVP and details: https://ohioweed.org/summ
+ it.html
+URL:https://ohioweed.org/summit.html
+END:VEVENT
+BEGIN:VEVENT
+UID:high-ground-2027-sun@ohioweed.org
+DTSTAMP:20261219T120000Z
+DTSTART:20270117T160000Z
+DTEND:20270117T220000Z
+SUMMARY:High Ground: Ohio Cannabis Summit
+LOCATION:Crowne Plaza Columbus North-Worthington\, 6500 Doubletree Ave\, Co
+ lumbus\, OH 43229
+DESCRIPTION:Two days of cannabis education presented by Veteran Home Guardi
+ ans\, 11 AM to 5 PM both days. RSVP and details: https://ohioweed.org/summ
+ it.html
+URL:https://ohioweed.org/summit.html
+END:VEVENT
+END:VCALENDAR

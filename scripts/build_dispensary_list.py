@@ -5,6 +5,9 @@ The map and search on that page are drawn by JavaScript. This list is ordinary H
 grouped by county and city, so people without JavaScript and search engines can read
 every location record too. It is rebuilt from data/public-locations.json each time,
 between the markers <!-- location-list:start --> and <!-- location-list:end -->.
+It also keeps two things in step with the data: the snapshot date in the notice at the top
+(it read "October 10, 2026" long after the data had moved on), and a pointer to the full finder
+(locations.html: distance from a ZIP, open now and hours), between <!-- finder-link:start/end -->.
 Idempotent: running it twice gives the same page.
 """
 import html, json, re
@@ -17,6 +20,29 @@ DATA = REPO / 'data' / 'public-locations.json'
 START, END = '<!-- location-list:start -->', '<!-- location-list:end -->'
 # The list goes right after the source note under the map.
 ANCHOR = 'Listings are factual records, not endorsements or paid placements.</p>'
+FSTART, FEND = '<!-- finder-link:start -->', '<!-- finder-link:end -->'
+FINDER = (FSTART + '<div class="rule-strip" style="margin:0 0 22px"><div><div class="eyebrow">Nearest first</div>'
+          '<h2 style="margin:4px 0 6px">Want the closest store that is open now?</h2>'
+          '<p>The dispensary finder sorts every Ohio store by distance from your ZIP code or your location, '
+          'shows posted hours and which are open right now, and links each one to directions and a phone number.</p></div>'
+          '<form action="locations.html" method="get" role="search" aria-label="Find the nearest dispensary" '
+          'style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end"><input type="hidden" name="state" value="OH">'
+          '<div class="field" style="margin:0"><label for="finder-q">Your ZIP code</label>'
+          '<input id="finder-q" name="q" type="search" inputmode="numeric" autocomplete="postal-code" placeholder="43215" '
+          'style="min-height:48px"></div><button class="button dark" type="submit">Open the finder</button></form></div>' + FEND)
+NOTE_DATE = re.compile(r'(The state map snapshot was retrieved )[A-Z][a-z]+ \d{1,2}, \d{4}')
+MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
+          'November', 'December']
+
+
+def snapshot_date(locations):
+    """Newest date the state map snapshot was recorded for an Ohio location, as "December 17, 2026"."""
+    days = [s.get('recorded_on') for l in locations if l.get('state') == 'OH'
+            for s in l.get('sources', []) if s.get('claim') == 'government-location-snapshot' and s.get('recorded_on')]
+    if not days:
+        return None
+    y, m, d = max(days).split('-')
+    return f'{MONTHS[int(m) - 1]} {int(d)}, {y}'
 
 
 def build_block(locations):
@@ -56,7 +82,16 @@ def build_block(locations):
 def main():
     page = PAGE.read_text()
     data = json.loads(DATA.read_text())
-    block = build_block(data['locations'] if isinstance(data, dict) else data)
+    locations = data['locations'] if isinstance(data, dict) else data
+    block = build_block(locations)
+    when = snapshot_date(locations)
+    if when:
+        page = NOTE_DATE.sub(lambda m: m.group(1) + when, page, count=1)
+    if FSTART in page:
+        page = re.sub(re.escape(FSTART) + '.*?' + re.escape(FEND), lambda m: FINDER, page, count=1, flags=re.S)
+    else:
+        notice_end = page.index('</div>', page.index('<div class="notice"><strong>Important:</strong>')) + len('</div>')
+        page = page[:notice_end] + FINDER + page[notice_end:]
     if START in page:
         page = re.sub(re.escape(START) + '.*?' + re.escape(END), lambda m: block, page, count=1, flags=re.S)
     elif ANCHOR in page:

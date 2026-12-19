@@ -42,8 +42,9 @@ PAGES = ['advocacy', 'ancestry', 'assessment', 'buyer-guide', 'compare', 'compli
 DATA_FILES = ['directory.json', 'knowledge.json', 'legislators.json', 'public-locations.json',
               'public-organizations.json', 'public-strains.json', 'state-comparison.json']
 # Copied when the directory has them, so a refresh never fails while a new file is
-# still in review there. compare.html loads public-permissions.json for its state switcher.
-OPTIONAL_DATA_FILES = ['public-permissions.json', 'record-clearing-courts.json']
+# still in review there. compare.html loads public-permissions.json for its state switcher;
+# locations.html loads zip-points.json to sort stores by distance from a typed ZIP.
+OPTIONAL_DATA_FILES = ['public-permissions.json', 'record-clearing-courts.json', 'zip-points.json']
 ROOT_FILES = ['ohio-cannabis-directory.csv', 'b2b-relationships.csv', 'seed-suppliers.json']
 FILTERED_CSVS = {'ohio-cannabis-directory.csv', 'b2b-relationships.csv'}
 NOT_MIRRORED = {'state.html', 'pennsylvania-directory.html', 'pennsylvania-advocacy.html', 'directory.html', 'index.html'}
