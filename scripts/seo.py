@@ -8,13 +8,17 @@ canonical address. The block this script writes carries id="ow-seo" and is
 rewritten on every run, so running it again changes nothing.
 
 Runs at the end of scripts/mirror_directory.py and as the last step of the
-refresh workflow, after the pages that other scripts rebuild.
+refresh workflow, after the pages that other scripts rebuild. It finishes by
+writing each listed page's lastmod into sitemap.xml (scripts/sitemap_lastmod.py).
 """
 import json
 import re
 import sys
 from html import unescape
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sitemap_lastmod  # noqa: E402
 
 SITE = 'https://ohioweed.org'
 OURS = re.compile(r'<script type="application/ld\+json" id="ow-seo">.*?</script>', re.S)
@@ -109,6 +113,8 @@ def finish_site(root: Path) -> int:
         if done != text:
             path.write_text(done, encoding='utf-8')
             changed += 1
+    # Last of all: each listed page's lastmod is the day its file last changed (sitemap_lastmod.py, page-dates.json).
+    sitemap_lastmod.stamp(root)
     return changed
 
 
