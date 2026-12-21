@@ -465,8 +465,9 @@ def check_links(out: Path):
 
 
 def write_sitemap(out: Path):
-    # County pages are built after the mirror by build_county_pages.py; list the ones on disk.
-    pages = sorted(OWN_PAGES | {f'{p}.html' for p in PAGES} | {p.name for p in out.glob('county-*.html')})
+    # County and store pages are built after the mirror (build_county_pages.py, build_store_pages.py); list the ones on disk.
+    pages = sorted(OWN_PAGES | {f'{p}.html' for p in PAGES} | {p.name for p in out.glob('county-*.html')}
+                   | {p.name for p in out.glob('dispensary-*.html')})
     urls = [f"{SITE}/" if p == 'index.html' else f"{SITE}/{p}" for p in pages]
     body = ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls)
     (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + '</urlset>\n', encoding='utf-8')

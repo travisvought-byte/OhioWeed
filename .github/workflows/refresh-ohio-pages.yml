@@ -37,6 +37,11 @@ jobs:
         working-directory: OhioWeed
         run: python3 scripts/mirror_directory.py ../ohio-cannabis-directory --out .
 
+      # One page per Ohio dispensary, and their sitemap entries; the list and county pages below link them.
+      - name: Rebuild the dispensary store pages
+        working-directory: OhioWeed
+        run: python3 scripts/build_store_pages.py
+
       - name: Rebuild the plain dispensary list
         working-directory: OhioWeed
         run: python3 scripts/build_dispensary_list.py

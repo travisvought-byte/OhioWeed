@@ -20,10 +20,14 @@ import html
 import json
 import math
 import re
+import sys
 from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_store_pages  # noqa: E402
+STORE_PAGES = build_store_pages.page_names(build_store_pages.load_locations())
 DATA = ROOT / 'data'
 TRIAL_COURTS = 'https://www.supremecourt.ohio.gov/courts/judicial-system/ohio-trial-courts/'
 VET_GUIDE = 'https://guide.vethomeguard.org/counties/oh/{slug}-county.html'
@@ -83,7 +87,9 @@ def load():
 
 def store_line(l, show_county=False, dist=None):
     addr = ', '.join(x for x in [l.get('address'), l.get('city'), ('OH ' + l['postal_code']) if l.get('postal_code') else 'OH'] if x)
-    bits = [f'<strong>{esc(l.get("name") or "Unnamed location")}</strong>', esc(addr)]
+    label = f'<strong>{esc(l.get("name") or "Unnamed location")}</strong>'
+    page = STORE_PAGES.get(l['id'])  # each store's own page (build_store_pages.py)
+    bits = [f'<a href="{page}">{label}</a>' if page else label, esc(addr)]
     if show_county and l.get('county'):
         bits.append(f'{esc(l["county"])} County')
     if dist is not None:

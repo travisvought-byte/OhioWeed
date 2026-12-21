@@ -10,11 +10,14 @@ It also keeps two things in step with the data: the snapshot date in the notice 
 (locations.html: distance from a ZIP, open now and hours), between <!-- finder-link:start/end -->.
 Idempotent: running it twice gives the same page.
 """
-import html, json, re
+import html, json, re, sys
 from collections import defaultdict
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_store_pages  # noqa: E402
+STORE_PAGES = build_store_pages.page_names(build_store_pages.load_locations())
 PAGE = REPO / 'dispensaries.html'
 DATA = REPO / 'data' / 'public-locations.json'
 START, END = '<!-- location-list:start -->', '<!-- location-list:end -->'
@@ -69,7 +72,10 @@ def build_block(locations):
             for loc in sorted(cities[city], key=lambda l: (l.get('name') or '').lower()):
                 addr = ', '.join(x for x in [loc.get('address'), loc.get('city'), ('OH ' + loc['postal_code']) if loc.get('postal_code') else 'OH'] if x)
                 phone = loc.get('snapshot_phone')
-                line = f'<strong>{esc(loc.get("name") or "Unnamed location")}</strong>, {esc(addr)}'
+                line = f'<strong>{esc(loc.get("name") or "Unnamed location")}</strong>'
+                if STORE_PAGES.get(loc.get('id')):  # each store's own page (build_store_pages.py)
+                    line = f'<a href="{STORE_PAGES[loc["id"]]}">{line}</a>'
+                line += f', {esc(addr)}'
                 if phone:
                     line += f', {esc(phone)}'
                 parts.append(f'<li>{line}</li>')
