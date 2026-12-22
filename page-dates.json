@@ -1336,8 +1336,8 @@
 "date":"2026-12-19"
 },
 "index.html":{
-"sha256":"6a33ccf05427754ddd1e382e61b5f5d33a4db43e659c1bbc9a1f2856df38918e",
-"date":"2026-12-21"
+"sha256":"9afc821648f9f9c8967fa02d9845141d6e860ab0fae3820b440d8fdf99087a07",
+"date":"2026-12-22"
 },
 "intake.html":{
 "sha256":"658d7aaf0290e4381bf0b862cf9a19a9038dd96d81fe415b6778bf76dde965c9",
@@ -1364,7 +1364,7 @@
 "date":"2026-12-19"
 },
 "news.html":{
-"sha256":"94ac0108aa40ba8f92de9e47c41c1ce2bbcdf8c3b3e3cd042affd311c485a832",
+"sha256":"c1728dd5534ce0ac9522404504107db89c8f441e41b217dd25d76cf7ecbabc29",
 "date":"2026-12-22"
 },
 "november-campaign.html":{
